@@ -13,6 +13,8 @@ This PCB implements my individual subsystem for the Team 104 Drowsy Driver Alarm
 | ---------------- | ---------------- |
 | ![Front PCB Layout](IMU_Subsystem_PCB_Front.png) | ![Back PCB Layout](IMU_Subsystem_PCB_Back.png) |
 
+**Figure 1:** Front and back ECAD views of the final IMU subsystem PCB layout.
+
 ## Final Assembled PCB
 
 The completed IMU subsystem PCB is shown below after component assembly, soldering, and hardware testing. The assembled board was used to verify the power-regulation circuitry, debug hardware, and digital team-interface connections.
