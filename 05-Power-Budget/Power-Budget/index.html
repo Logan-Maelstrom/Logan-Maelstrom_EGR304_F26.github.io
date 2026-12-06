@@ -744,11 +744,26 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#resouces" class="md-nav__link">
+  <a href="#resources" class="md-nav__link">
     <span class="md-ellipsis">
-      Resouces
+      Resources
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Resources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#power-budget-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      Power Budget Files
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -953,11 +968,26 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#resouces" class="md-nav__link">
+  <a href="#resources" class="md-nav__link">
     <span class="md-ellipsis">
-      Resouces
+      Resources
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Resources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#power-budget-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      Power Budget Files
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -987,12 +1017,21 @@
   <h1>Power Budget</h1>
 
 <h2 id="overview">Overview</h2>
-<p>This power budget was created to verify that the selected power source and voltage regulators can provide sufficient power for the IMU subsystem. The PIC18F57Q43 Curiosity Nano operates from the 5V rail, while the BMI270 IMU operates from the 3.3V rail. Maximum current requirements were evaluated with a 25% safety margin to ensure that the selected regulators and 9V external power supply provide adequate capacity for the subsystem.</p>
+<p>This power budget was created to estimate the maximum power requirements of the final IMU subsystem and verify that the selected power source and voltage regulators provide sufficient capacity. The PIC18F57Q43 Curiosity Nano operates from the 5 V rail, while the BMI270 IMU operates from the 3.3 V rail. Maximum current requirements were evaluated with a 25% safety margin to account for additional operating headroom and ensure that the selected regulators and 9 V external power supply are adequately sized for the subsystem.</p>
+<p>The resulting budget was used to compare the estimated current demand of each power rail against the available current from the L7805ACV-DG 5 V regulator, RT9080-33GJ5 3.3 V regulator, and classroom-provided 9 V external power supply.</p>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../IMU_PowerBudgetFINAL1.png" data-desc-position="bottom"><img alt="budget1" height:_300_="height:&quot;300;&quot;" src="../IMU_PowerBudgetFINAL1.png" style="style" width:_350_="width:&quot;350&quot;"></a></p>
 <h2 id="conclusions">Conclusions</h2>
 <p>The completed power budget confirms that the selected power system provides sufficient current for the IMU subsystem. The L7805ACV-DG and RT9080-33GJ5 provide adequate capacity for the 5V and 3.3V rails respectively, including the required 25% safety margin. The classroom-provided 9V 3A external power supply also provides sufficient capacity for the subsystem, confirming that the selected power components meet the design requirements.</p>
-<h2 id="resouces">Resouces</h2>
-<p>The power budget as a PDF download is available <a href="../IMU_PowerBudget_LoganMaelstrom.pdf"><em>here</em></a>, and a Microsoft Excel Sheet <a href="../IMU_PowerBudget_LoganMaelstrom.xlsx"><em>here</em></a>.</p>
+<h2 id="resources">Resources</h2>
+<h3 id="power-budget-files">Power Budget Files</h3>
+<ul>
+<li>
+<p><a href="../IMU_PowerBudget_LoganMaelstrom.pdf">Power Budget PDF</a></p>
+</li>
+<li>
+<p><a href="../IMU_PowerBudget_LoganMaelstrom.xlsx">Editable Power Budget Excel File</a></p>
+</li>
+</ul>
 
 
 
