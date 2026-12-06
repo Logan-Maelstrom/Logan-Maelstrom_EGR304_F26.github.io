@@ -611,6 +611,24 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#final-component-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Component Summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-microcontroller-pin-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Microcontroller Pin Configuration
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -952,6 +970,24 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-component-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Component Summary
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-microcontroller-pin-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      Final Microcontroller Pin Configuration
+    </span>
+  </a>
   
 </li>
       
@@ -1535,7 +1571,109 @@
 <p><strong>Rationale:</strong> The classroom-stock Model 0930 AC/DC adapter was selected because it provides the required 9V output while offering up to 3A of available current. The adapter accepts 100–240 VAC at 50/60 Hz, making it compatible with standard AC power sources. Its 3A output capacity provides sufficient current headroom for the subsystem while the circuit draws only the current required by its loads. Because the adapter is already available as classroom stock, it also eliminates the cost and lead time associated with purchasing an additional external power supply. The available adapter label does not identify a manufacturer or provide a product datasheet, so the documented specifications are based on the information printed directly on the physical adapter.</p>
 <hr>
 <h3 id="overall-selection-rational">Overall Selection Rational</h3>
-<p>The final components were selected by comparing each candidate's electrical requirements, functionality, power consumption, cost, availability, and suitability for a wearable drowsy-driver system. The BMI270 provides the required acceleration and gyroscope measurements for detecting head movement, while the PIC18F57Q43 processes the sensor data and interfaces with the other team subsystems. The L7805ACV-DG and RT9080-33GJ5 provide the required 5V and 3.3V power rails from the selected 9V external supply. Together, these selections meet the subsystem's sensing, processing, power, and team-interface requirements while keeping the design practical for implementation.</p>
+<p>The final components were selected by comparing each candidate's electrical requirements, functionality, power consumption, cost, availability, and suitability for a wearable drowsy-driver system. The BMI270 was selected to provide the required acceleration and gyroscope measurements for detecting head movement, while the PIC18F57Q43 was intended to process the sensor data and interfaces with the other team subsystems. The L7805ACV-DG and RT9080-33GJ5 provide the required 5V and 3.3V power rails from the selected 9V external supply. Together, these selections meet the subsystem's sensing, processing, power, and team-interface requirements while keeping the design practical for implementation.</p>
+<hr>
+<h2 id="final-component-summary">Final Component Summary</h2>
+<p>The following components represent the major devices used in the final IMU subsystem design.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Final Component</th>
+<th>Key Specification</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcontroller</td>
+<td>PIC18F57Q43 Curiosity Nano</td>
+<td>5 V-compatible development platform</td>
+<td>Processes subsystem inputs, controls debug hardware, and provides team-interface outputs</td>
+</tr>
+<tr>
+<td>Inertial Measurement Unit</td>
+<td>BMI270</td>
+<td>6-axis accelerometer/gyroscope, 3.3 V, I²C</td>
+<td>Intended to measure three-axis acceleration and three-axis gyroscopic motion</td>
+</tr>
+<tr>
+<td>5 V Regulation</td>
+<td>L7805ACV-DG</td>
+<td>Fixed 5 V linear regulator</td>
+<td>Regulates the 9 V input supply to the subsystem 5 V rail</td>
+</tr>
+<tr>
+<td>3.3 V Regulation</td>
+<td>RT9080-33GJ5</td>
+<td>Fixed 3.3 V LDO, up to 600 mA</td>
+<td>Generates the 3.3 V rail required by the BMI270</td>
+</tr>
+<tr>
+<td>External Power Supply</td>
+<td>Classroom Stock Model 0930</td>
+<td>9 V DC, up to 3 A</td>
+<td>Provides external input power to the subsystem</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="final-microcontroller-pin-configuration">Final Microcontroller Pin Configuration</h2>
+<p>The following PIC18F57Q43 Curiosity Nano pins are used in the final IMU subsystem design.</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>PIC Pin</th>
+<th>Direction</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BMI270 SDA</td>
+<td>RB2</td>
+<td>I/O</td>
+<td>I²C data connection to BMI270</td>
+</tr>
+<tr>
+<td>BMI270 SCL</td>
+<td>RB1</td>
+<td>Output / I²C Clock</td>
+<td>I²C clock connection to BMI270</td>
+</tr>
+<tr>
+<td>Hannah Input</td>
+<td>RA0</td>
+<td>Input</td>
+<td>Digital enable signal from Hannah's subsystem</td>
+</tr>
+<tr>
+<td>Matthew Output</td>
+<td>RD2</td>
+<td>Output</td>
+<td>Digital output to Matthew's subsystem</td>
+</tr>
+<tr>
+<td>Yazmin Output</td>
+<td>RF1</td>
+<td>Output</td>
+<td>Digital output to Yazmin's subsystem through redundancy-header pin 4</td>
+</tr>
+<tr>
+<td>Debug LED</td>
+<td>RD0</td>
+<td>Output</td>
+<td>Visual firmware and subsystem-status indication</td>
+</tr>
+<tr>
+<td>Debug Button</td>
+<td>RD1</td>
+<td>Input</td>
+<td>Active-low development and hardware-test input</td>
+</tr>
+</tbody>
+</table>
 
 
 
