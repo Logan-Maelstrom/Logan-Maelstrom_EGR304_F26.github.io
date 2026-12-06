@@ -858,15 +858,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#assembled-pcb" class="md-nav__link">
-    <span class="md-ellipsis">
-      Assembled PCB
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#pin-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       Pin Configuration
@@ -927,17 +918,8 @@
 
 <h1 id="microcontroller-code-imu-subsystem">Microcontroller Code - IMU Subsystem</h1>
 <p>The IMU subsystem is controlled by a Microchip PIC18F57Q43 Curiosity Nano programmed using MPLAB X IDE and MPLAB Code Configurator (MCC).</p>
-<p>The subsystem receives a 0–5 V digital enable signal from the team interface. When the subsystem is enabled, the microcontroller monitors a BMI270 accelerometer/gyroscope using I²C communication. When the programmed motion-detection criteria are satisfied, the microcontroller asserts the required 0–5 V digital team output signals.</p>
-<h2 id="assembled-pcb">Assembled PCB</h2>
-<p>The completed IMU subsystem PCB is shown below.</p>
-<p align="center">
-  <a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="IMU_Subsystem_Assembled_PCB.jpeg" data-desc-position="bottom"><img src="IMU_Subsystem_Assembled_PCB.jpeg" alt="Assembled IMU Subsystem PCB" width="700"></a>
-</p>
-
-<p align="center">
-  <em>Figure 1: Assembled IMU subsystem PCB.</em>
-</p>
-
+<p>The intended firmware sequence begins when the subsystem receives a 0–5 V digital enable signal from Hannah's subsystem through RA0. Once enabled, the firmware is designed to communicate with the BMI270 accelerometer/gyroscope through I²C and evaluate the programmed motion-detection criteria. When a valid motion event is detected, the microcontroller is intended to assert 0–5 V digital output signals to Matthew's and Yazmin's subsystems.</p>
+<p>During final hardware verification, the team-interface GPIO logic was successfully demonstrated using the debug pushbutton to simulate the intended IMU detection event. Valid live acceleration and gyroscopic measurements from the BMI270 to the PIC18F57Q43 were not conclusively verified. The debug functionality therefore provided a method of testing the subsystem's control logic and downstream team outputs independently of the unverified sensor-data path.</p>
 <h2 id="pin-configuration">Pin Configuration</h2>
 <p>The following PIC18F57Q43 pins are used by the IMU subsystem:</p>
 <table>
@@ -959,7 +941,7 @@
 <tr>
 <td>BMI270 SCL</td>
 <td>RB1</td>
-<td>I/O</td>
+<td>Output / I²C Clock</td>
 <td>I²C clock connection to BMI270</td>
 </tr>
 <tr>
@@ -978,7 +960,7 @@
 <td>TEAM_EXTRA_OUTPUT</td>
 <td>RF1</td>
 <td>Output</td>
-<td>Digital output to Yazmin's subsystem</td>
+<td>Digital output to Yazmin's subsystem through redundancy-header pin 4</td>
 </tr>
 <tr>
 <td>DEBUG_LED</td>
@@ -990,13 +972,14 @@
 <td>DEBUG_BUTTON</td>
 <td>RD1</td>
 <td>Input</td>
-<td>Development and hardware-test input</td>
+<td>Active-low debug input used to simulate the intended IMU detection event during verification</td>
 </tr>
 </tbody>
 </table>
 <h2 id="firmware-verification">Firmware Verification</h2>
-<p>Before final PCB assembly, the team-interface GPIO logic was tested directly using the PIC18F57Q43 Curiosity Nano.</p>
-<p>For this test, <code>HAN_INPUT</code> represented the external subsystem-enable signal and <code>DEBUG_BUTTON</code> temporarily simulated an IMU detection event.</p>
+<p>The subsystem control logic and team-interface GPIO behavior were verified using the PIC18F57Q43 Curiosity Nano and the assembled PCB. The intended operating sequence requires an enable signal from Hannah's subsystem before a valid IMU motion-detection event causes the downstream team outputs to assert HIGH.</p>
+<p>Because valid live BMI270 motion measurements were not conclusively verified during final hardware testing, the active-low <code>DEBUG_BUTTON</code> was used to simulate the intended IMU detection event. This allowed the control logic and downstream digital outputs to be tested independently of the BMI270 sensor-data path.</p>
+<p>The resulting control behavior is summarized below:</p>
 <table>
 <thead>
 <tr>
@@ -1028,11 +1011,10 @@
 </tr>
 </tbody>
 </table>
-<p>With both test inputs HIGH and the Curiosity Nano operating at the required 5 V, <code>MAT_OUTPUT</code> and <code>TEAM_EXTRA_OUTPUT</code> each measured approximately <strong>5 V</strong> with a digital multimeter.</p>
-<p>When either input was LOW, the team outputs remained LOW.</p>
+<p>Under the normal verification configuration, both the upstream enable condition and simulated motion-detection event were required before the downstream outputs asserted HIGH. With both conditions active and the Curiosity Nano operating from the 5 V rail, <code>MAT_OUTPUT</code> and <code>TEAM_EXTRA_OUTPUT</code> each measured approximately <strong>5 V</strong> with a digital multimeter.</p>
+<p><code>MAT_OUTPUT</code> was provided through RD2 to Matthew's subsystem, while <code>TEAM_EXTRA_OUTPUT</code> was provided through RF1 and redundancy-header pin 4 to Yazmin's subsystem. When either required condition was inactive, the team outputs remained LOW.</p>
 <h2 id="bmi270-communication">BMI270 Communication</h2>
-<p>The BMI270 accelerometer/gyroscope is interfaced with the PIC18F57Q43 through the I²C1 peripheral.</p>
-<p>The firmware includes support for:</p>
+<p>The BMI270 accelerometer/gyroscope was designed to communicate with the PIC18F57Q43 through the I²C1 peripheral using RB2 for SDA and RB1 for SCL. The firmware includes support for the intended BMI270 communication and sensor-reading functions, including:</p>
 <ul>
 <li>BMI270 register reads and writes</li>
 <li>BMI270 chip-ID verification</li>
@@ -1041,7 +1023,9 @@
 <li>Functions for reading raw X/Y/Z gyroscope data</li>
 <li>I²C communication error and timeout handling</li>
 </ul>
-<p>The BMI270 uses the 7-bit I²C address <code>0x68</code>.</p>
+<p>The BMI270 uses the 7-bit I²C address <code>0x68</code> in the implemented configuration.</p>
+<p>Although the firmware infrastructure for BMI270 communication and six-axis sensor acquisition was implemented, valid live acceleration and gyroscopic measurements from the BMI270 to the PIC18F57Q43 were not conclusively demonstrated during final hardware verification. Therefore, BMI270 sensor acquisition is documented as an intended firmware capability rather than a successfully verified subsystem function.</p>
+<p>The successfully verified firmware behavior consisted of the subsystem enable logic, debug-event simulation, and downstream digital team-interface outputs described above.</p>
 <h2 id="microcontroller-code">Microcontroller Code</h2>
 <p>The MPLAB X project used for the final subsystem hardware verification is provided as a packaged ZIP archive below:</p>
 <p><a href="IMU_Subsystem_Verification_Code.zip">Download IMU Subsystem Verification Code</a></p>
