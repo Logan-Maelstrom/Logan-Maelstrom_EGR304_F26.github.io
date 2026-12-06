@@ -20,4 +20,4 @@ The subsystem receives an enable signal from the preceding team subsystem and, a
 
 ### Schematic PDF
 
-- [Schematic PDF](IMU_SchematicFINAL.pdf)
+- [Schematic PDF](LoganMaelstrom_SubsystemSchematic_12_6.pdf)
