@@ -19,7 +19,7 @@ The completed IMU subsystem PCB is shown below after component assembly, solderi
 
 | Front | Back |
 | ---------------- | ---------------- |
-| ![Front Assembled PCB](IMU_Subsystem_Assembled_PCB.jpeg) | ![Back Assembled PCB](YOUR_BACK_IMAGE) |
+| <img src="IMU_Subsystem_Assembled_PCB.jpeg" alt="Front Assembled PCB" width="600"> | <img src="IMU_AssembledPCB_BACK.jpeg" alt="Back Assembled PCB" width="600"> |
 
 **Figure 2:** Front and back views of the final assembled IMU subsystem PCB after soldering and hardware testing.
 
