@@ -885,11 +885,26 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#microcontroller-code" class="md-nav__link">
+  <a href="#resources" class="md-nav__link">
     <span class="md-ellipsis">
-      Microcontroller Code
+      Resources
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Resources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#microcontroller-code-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      Microcontroller Code Files
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1026,9 +1041,12 @@
 <p>The BMI270 uses the 7-bit I²C address <code>0x68</code> in the implemented configuration.</p>
 <p>Although the firmware infrastructure for BMI270 communication and six-axis sensor acquisition was implemented, valid live acceleration and gyroscopic measurements from the BMI270 to the PIC18F57Q43 were not conclusively demonstrated during final hardware verification. Therefore, BMI270 sensor acquisition is documented as an intended firmware capability rather than a successfully verified subsystem function.</p>
 <p>The successfully verified firmware behavior consisted of the subsystem enable logic, debug-event simulation, and downstream digital team-interface outputs described above.</p>
-<h2 id="microcontroller-code">Microcontroller Code</h2>
-<p>The MPLAB X project used for the final subsystem hardware verification is provided as a packaged ZIP archive below:</p>
-<p><a href="IMU_Subsystem_Verification_Code.zip">Download IMU Subsystem Verification Code</a></p>
+<h2 id="resources">Resources</h2>
+<h3 id="microcontroller-code-files">Microcontroller Code Files</h3>
+<p>The final MPLAB X project used for subsystem hardware and firmware verification is provided below.</p>
+<ul>
+<li><a href="LoganMaelstrom_Final_IMU_Firmware.zip">Final MPLAB X Project</a></li>
+</ul>
 
 
 
