@@ -240,4 +240,34 @@ Component Selection
 
 ### Overall Selection Rational
 
-The final components were selected by comparing each candidate's electrical requirements, functionality, power consumption, cost, availability, and suitability for a wearable drowsy-driver system. The BMI270 provides the required acceleration and gyroscope measurements for detecting head movement, while the PIC18F57Q43 processes the sensor data and interfaces with the other team subsystems. The L7805ACV-DG and RT9080-33GJ5 provide the required 5V and 3.3V power rails from the selected 9V external supply. Together, these selections meet the subsystem's sensing, processing, power, and team-interface requirements while keeping the design practical for implementation.
+The final components were selected by comparing each candidate's electrical requirements, functionality, power consumption, cost, availability, and suitability for a wearable drowsy-driver system. The BMI270 was selected to provide the required acceleration and gyroscope measurements for detecting head movement, while the PIC18F57Q43 was intended to process the sensor data and interfaces with the other team subsystems. The L7805ACV-DG and RT9080-33GJ5 provide the required 5V and 3.3V power rails from the selected 9V external supply. Together, these selections meet the subsystem's sensing, processing, power, and team-interface requirements while keeping the design practical for implementation.
+
+----
+
+## Final Component Summary
+
+The following components represent the major devices used in the final IMU subsystem design.
+
+| Function | Final Component | Key Specification | Purpose |
+| --- | --- | --- | --- |
+| Microcontroller | PIC18F57Q43 Curiosity Nano | 5 V-compatible development platform | Processes subsystem inputs, controls debug hardware, and provides team-interface outputs |
+| Inertial Measurement Unit | BMI270 | 6-axis accelerometer/gyroscope, 3.3 V, I²C | Intended to measure three-axis acceleration and three-axis gyroscopic motion |
+| 5 V Regulation | L7805ACV-DG | Fixed 5 V linear regulator | Regulates the 9 V input supply to the subsystem 5 V rail |
+| 3.3 V Regulation | RT9080-33GJ5 | Fixed 3.3 V LDO, up to 600 mA | Generates the 3.3 V rail required by the BMI270 |
+| External Power Supply | Classroom Stock Model 0930 | 9 V DC, up to 3 A | Provides external input power to the subsystem |
+
+----
+
+## Final Microcontroller Pin Configuration
+
+The following PIC18F57Q43 Curiosity Nano pins are used in the final IMU subsystem design.
+
+| Signal | PIC Pin | Direction | Purpose |
+| --- | --- | --- | --- |
+| BMI270 SDA | RB2 | I/O | I²C data connection to BMI270 |
+| BMI270 SCL | RB1 | Output / I²C Clock | I²C clock connection to BMI270 |
+| Hannah Input | RA0 | Input | Digital enable signal from Hannah's subsystem |
+| Matthew Output | RD2 | Output | Digital output to Matthew's subsystem |
+| Yazmin Output | RF1 | Output | Digital output to Yazmin's subsystem through redundancy-header pin 4 |
+| Debug LED | RD0 | Output | Visual firmware and subsystem-status indication |
+| Debug Button | RD1 | Input | Active-low development and hardware-test input |
