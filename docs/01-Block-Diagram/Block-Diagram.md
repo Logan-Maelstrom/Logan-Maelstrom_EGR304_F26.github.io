@@ -26,3 +26,10 @@ The team-interface connections allow the IMU subsystem to operate as part of the
 The debug LED and pushbutton provide hardware and firmware verification capabilities. The LED provides a visual indication of subsystem activity, while the pushbutton allows the motion-detection event to be simulated during testing. These debugging features were particularly useful during team integration because individual portions of the signal path could be tested independently when complete upstream or sensor operation was unavailable.
 
 
+## Resources
+
+### Block Diagram Files
+
+- [Final Block Diagram Image](BlockDiagram-11-25-26.png)
+
+- [Editable Block Diagram Source Files](LoganMaelstrom_Final_BlockDiagram_Source.zip)
