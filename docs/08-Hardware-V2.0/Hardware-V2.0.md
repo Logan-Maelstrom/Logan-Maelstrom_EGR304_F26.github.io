@@ -73,7 +73,7 @@ Maintaining the final interface configuration would reduce ambiguity during futu
 
 The final updated schematic incorporates the corrected debug-button circuit and documents the final team-interface configuration established during integration. These changes represent the intended electrical configuration that would be implemented directly in a Hardware V2.0 PCB.
 
-<!-- Updated final schematic image will be inserted here. -->
+<img width="1942" height="1376" alt="IMU_SybsystemSchematicPNG_12-6" src="https://github.com/user-attachments/assets/ab6a93dd-30ca-48a5-843c-caf509fa6239" />
 
 **Figure 1:** Updated IMU subsystem schematic showing the corrected hardware configuration and final team-interface routing.
 
