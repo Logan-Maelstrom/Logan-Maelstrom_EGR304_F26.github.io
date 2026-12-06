@@ -4,10 +4,12 @@ title: Schematic
 
 ## Overview
 
-This schematic is designed to utilize the embedded 6-axis IMU to detect head movements (rotation and acceleration) and send signals to the Curiosity Nano for the microcontroller to discern if the drowsy driver alarm should be deployed or not. The system contains voltage regulators to step down 9V to 5V to power the Curiosity Nano, and 5V to 3.3V to power the IMU.
+The final IMU subsystem schematic implements the power regulation, sensing, debugging, and team-interface circuitry used for the Drowsy Driver Alarm project. A 9 V input supply is regulated to 5 V using an L7805 regulator to power the PIC18F57Q43 Curiosity Nano, while a second regulator produces the 3.3 V rail required by the BMI270 inertial measurement unit.
 
-> [!NOTE]
-> The schematic image should be displayed below. If it's not shown, the schematic PDF can be downloaded and opened at the bottom of this page.
+The BMI270 was designed to communicate three-axis acceleration and three-axis gyroscopic measurements to the microcontroller through an I²C interface. During final hardware testing, the power-regulation circuitry and digital team-interface connections were successfully demonstrated; however, complete communication of valid BMI270 sensor measurements to the microcontroller was not conclusively verified.
+
+The subsystem receives an enable signal from the preceding team subsystem and, after the intended motion-detection condition, provides digital outputs to the subsequent team subsystems. A debug LED and pushbutton are also included to support independent hardware and firmware verification during system integration.
+
 
 ![](IMU_SchematicFINAL.png)
 
