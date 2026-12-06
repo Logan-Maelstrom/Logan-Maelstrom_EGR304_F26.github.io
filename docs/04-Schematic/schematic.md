@@ -11,7 +11,7 @@ The BMI270 was designed to communicate three-axis acceleration and three-axis gy
 The subsystem receives an enable signal from the preceding team subsystem and, after the intended motion-detection condition, provides digital outputs to the subsequent team subsystems. A debug LED and pushbutton are also included to support independent hardware and firmware verification during system integration.
 
 
-![](IMU_SchematicFINAL.png)
+<img width="1942" height="1376" alt="IMU_SybsystemSchematicPNG_12-6" src="https://github.com/user-attachments/assets/ab6a93dd-30ca-48a5-843c-caf509fa6239" />
 
 **Figure 1:** Subsystem Design Schematic for IMU.
 
