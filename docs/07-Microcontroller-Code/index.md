@@ -59,10 +59,12 @@ Although the firmware infrastructure for BMI270 communication and six-axis senso
 The successfully verified firmware behavior consisted of the subsystem enable logic, debug-event simulation, and downstream digital team-interface outputs described above.
 
 
-## Microcontroller Code
+## Resources
 
-The MPLAB X project used for the final subsystem hardware verification is provided as a packaged ZIP archive below:
+### Microcontroller Code Files
 
-[Download IMU Subsystem Verification Code](IMU_Subsystem_Verification_Code.zip)
+The final MPLAB X project used for subsystem hardware and firmware verification is provided below.
+
+- [Final MPLAB X Project](LoganMaelstrom_Final_IMU_Firmware.zip)
 
 
