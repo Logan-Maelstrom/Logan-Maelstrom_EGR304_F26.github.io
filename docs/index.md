@@ -16,11 +16,12 @@ for<br>
 
 ## Introduction
 
-This datasheet documents my subsystem for a team drowsy-driver detection and alert system. The subsystem uses a (6DoF) gyroscope/accelerometer called a BMI270 IMU, and PIC18F57Q43 Curiosity Nano, to detect and process head movement associated with driver drowsiness.
+This datasheet documents my subsystem for a team drowsy-driver detection and alert system. The subsystem was designed around a BMI270 6-DoF accelerometer/gyroscope and PIC18F57Q43 Curiosity Nano to provide motion sensing, subsystem control, and communication with the team's other subsystems.
 
 ### Project Summary
 
-The Drowsy Driver Alarm project combines multiple subsystems to detect signs of driver fatigue and provide appropriate alerts. My subsystem monitors head movement using the BMI270 accelerometer and gyroscope and communicates with the team's other subsystems through the microcontroller and team interface
+The Drowsy Driver Alarm project combines multiple subsystems to detect signs of driver fatigue and provide appropriate alerts. My subsystem was designed to use the BMI270 accelerometer and gyroscope for head-movement sensing while the PIC18F57Q43 Curiosity Nano provides subsystem control and communication with the team's other subsystems through the digital team interfaces. 
+
 Additional information about the complete system can be found in the [team report.](https://asu-egr304-2026-f-104.github.io/)
 
 
@@ -33,5 +34,8 @@ My primary contribution to the project is the design and documentation of the IM
 * [BOM](https://logan-maelstrom.github.io/Logan-Maelstrom_EGR304_F26.github.io/03-BOM/BOM/): Lists the components required to construct the subsystem.
 * [Schematic](https://logan-maelstrom.github.io/Logan-Maelstrom_EGR304_F26.github.io/04-Schematic/schematic/): Provides the complete electrical design and downloadable design files.
 * [Power Budget](https://logan-maelstrom.github.io/Logan-Maelstrom_EGR304_F26.github.io/05-Power-Budget/Power-Budget/): Documents the subsystem's expected power requirements.
+* [PCB Design](https://logan-maelstrom.github.io/Logan-Maelstrom_EGR304_F26.github.io/06-PCB-Design/): Documents the PCB layout, fabricated bare PCB, final assembled hardware, manufacturing files, and final KiCad project.
+* [Microcontroller Code](https://logan-maelstrom.github.io/Logan-Maelstrom_EGR304_F26.github.io/07-Microcontroller-Code/): Documents the firmware implementation, pin configuration, hardware-verification results, BMI270 communication support, and final MPLAB X project.
+* [Hardware V2.0](https://logan-maelstrom.github.io/Logan-Maelstrom_EGR304_F26.github.io/08-Hardware-V2.0/Hardware-V2.0/): Documents lessons learned during fabrication and system integration and the proposed improvements for a future hardware revision.
 
 Together, these sections provide the information needed to understand, review, and continue development of my portion of the overall team system.
