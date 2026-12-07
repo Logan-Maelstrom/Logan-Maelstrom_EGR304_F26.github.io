@@ -8,4 +8,4 @@ title: Resources
 
 The final MPLAB X project used for IMU subsystem firmware development and hardware verification is provided below.
 
-- [Final MPLAB X Project ZIP](placeholder)
+- [Final MPLAB X Project ZIP](LoganMaelstrom_Final_IMU_Firmware.zip)
