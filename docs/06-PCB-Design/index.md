@@ -34,7 +34,7 @@ The completed IMU subsystem PCB is shown below after component assembly, solderi
 
 ### ECAD Project Files
 
-- [Complete KiCad Project ZIP](Logan%20Maelstrom%20-%20Subsystem%20Design.zip)
+- [Final KiCad Project ZIP](EGR304_IMU_Subsystem_LoganMaelstrom.zip)
 
 ### Manufacturing Files
 
