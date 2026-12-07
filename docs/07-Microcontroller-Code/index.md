@@ -65,6 +65,6 @@ The successfully verified firmware behavior consisted of the subsystem enable lo
 
 The MPLAB X project used for subsystem hardware and firmware verification is provided below.
 
-- [MPLAB X Project](LoganMaelstrom_Final_IMU_Firmware.zip)
+- [Complete MPLAB X Project ZIP](LoganMaelstrom_Final_IMU_Firmware.zip)
 
 
