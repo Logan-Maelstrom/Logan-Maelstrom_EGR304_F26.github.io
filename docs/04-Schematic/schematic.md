@@ -21,3 +21,7 @@ The subsystem receives an enable signal from the preceding team subsystem and, a
 ### Schematic PDF
 
 - [Schematic PDF](LoganMaelstrom_SubsystemSchematic_12_6.pdf)
+
+### ECAD Project Files
+
+- [Final KiCad Project ZIP](EGR304_IMU_Subsystem_LoganMaelstrom.zip)
